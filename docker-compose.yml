@@ -1,0 +1,109 @@
+# Zigrus - Zomato Restaurant Data Analysis
+# Full Apache Hive stack: HDFS (namenode + datanode) + Hive metastore + HiveServer2.
+#
+#   docker compose up -d
+#   docker compose exec hive-server2 beekeeper -e "SHOW TABLES"
+#
+# The API container (server) talks to HiveServer2 over Thrift. Locally (this
+# sandbox) the same API runs against the in-process HQL engine with identical
+# query templates.
+
+services:
+  namenode:
+    image: apache/hadoop:3.4.1
+    container_name: zigrus-namenode
+    command: ["hdfs", "namenode"]
+    environment:
+      CLUSTER_NAME: zigrus
+      ORG_APP_ID: zigrus
+    ports:
+      - "9870:9870"
+    volumes:
+      - namenode-data:/hadoop/dfs/namenode
+    healthcheck:
+      test: ["CMD-SHELL", "hdfs dfsadmin -report > /dev/null 2>&1 || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 10
+
+  datanode:
+    image: apache/hadoop:3.4.1
+    container_name: zigrus-datanode
+    command: ["hdfs", "datanode"]
+    environment:
+      CLUSTER_NAME: zigrus
+      ORG_APP_ID: zigrus
+      NAMENODE_HOST: namenode
+    depends_on:
+      namenode:
+        condition: service_healthy
+    volumes:
+      - datanode-data:/hadoop/dfs/datanode
+
+  hive-metastore:
+    image: apache/hive:4.0.0
+    container_name: zigrus-metastore
+    command: ["hive", "--service", "metastore"]
+    environment:
+      SERVICE_NAME: metastore
+      IS_METASTORE: "true"
+      METASTORE_DB_JDBC_URL: jdbc:derby:;databaseName=/opt/hive/metastore_db;create=true
+    volumes:
+      - metastore-data:/opt/hive/metastore_db
+    depends_on:
+      - namenode
+      - datanode
+    healthcheck:
+      test: ["CMD-SHELL", "test -f /opt/hive/metastore_db.derby.log || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 15
+
+  hive-server2:
+    image: apache/hive:4.0.0
+    container_name: zigrus-hive-server2
+    command: ["hiveserver2"]
+    environment:
+      SERVICE_NAME: hiveserver2
+      HADOOP_HOME: /opt/hadoop
+      HIVE_CONF_DIR: /opt/hive/conf
+      HIVE_METASTORE_URIS: thrift://hive-metastore:9083
+      IS_METASTORE: "false"
+      NAMENODE_HOST: namenode
+    ports:
+      - "10000:10000"
+    volumes:
+      - ./hive/init:/opt/hive/init:ro
+      - ./server/migrations:/opt/hive/migrations:ro
+      - hive-data:/user/hive/warehouse
+    depends_on:
+      hive-metastore:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "beekeeper -e 'SELECT 1' > /dev/null 2>&1 || exit 1"]
+      interval: 30s
+      timeout: 30s
+      retries: 20
+
+  server:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: zigrus-server
+    environment:
+      HIVE_MODE: hive
+      HIVE_HOST: hive-server2
+      HIVE_PORT: "10000"
+      API_KEY: ${API_KEY:-}
+      PORT: "8787"
+    ports:
+      - "8787:8787"
+    depends_on:
+      hive-server2:
+        condition: service_healthy
+
+volumes:
+  namenode-data:
+  datanode-data:
+  metastore-data:
+  hive-data:

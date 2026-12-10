@@ -1,0 +1,22 @@
+# Dependencies & build outputs
+node_modules/
+dist/
+coverage/
+.vite/
+
+# Uploaded staging/skill files
+uploads/
+
+# Secrets & environment files
+.env
+.env.*
+!.env.example
+.envrc
+*.key
+*.pem
+*.p12
+*.pfx
+
+# OS & logs
+.DS_Store
+*.log

@@ -1,0 +1,210 @@
+@import 'tailwindcss';
+
+/* Self-hosted Manrope (SKILL.md B1: one approved typeface, no italics) */
+@font-face {
+  font-family: 'Manrope';
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  src: url('/fonts/manrope-400.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Manrope';
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+  src: url('/fonts/manrope-500.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Manrope';
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+  src: url('/fonts/manrope-600.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Manrope';
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+  src: url('/fonts/manrope-700.woff2') format('woff2');
+}
+
+/*
+ * Zigrus design system.
+ * Typeface: Manrope (self-hosted). Never italics, never ultra-bold.
+ * Palette: flat dark surfaces only, no background gradients.
+ * Motion: single base curve for all transitions.
+ */
+
+@theme {
+  --font-sans: 'Manrope', ui-sans-serif, system-ui, sans-serif;
+
+  /* Surface palette (SKILL.md dark mode list) */
+  --color-ink: #ffffff;
+  --color-ink-muted: #9b9b9b;
+  --color-ink-subtle: #6b6b6b;
+  --color-bg: #131209;
+  --color-surface: #181818;
+  --color-surface-2: #1f1f1f;
+  --color-surface-3: #272727;
+  --color-line: #313131;
+
+  /* Brand accents */
+  --color-brand: #4cc38a;
+  --color-brand-strong: #3aa874;
+  --color-amber: #e8b14f;
+  --color-rose: #e0696f;
+  --color-sky: #5aa9e6;
+  --color-violet-accent: #b48ae8;
+
+  /* Base motion curve (SKILL.md B7) */
+  --ease-base: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    background-color: var(--color-bg);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'ss01';
+  }
+
+  /* Visible focus ring everywhere (accessibility, not optional) */
+  :focus-visible {
+    outline: 2px solid var(--color-brand);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  /* Respect reduced motion: no transforms, no transitions */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/*
+ * Named text styles (SKILL.md B1). Every text element uses one of these;
+ * no loose size/weight utilities on text.
+ */
+@layer components {
+  .heading-1 { font-size: 3.75rem; line-height: 1; font-weight: 600; letter-spacing: -0.02em; }
+  .heading-2 { font-size: 3rem; line-height: 1; font-weight: 600; letter-spacing: -0.02em; }
+  .heading-3 { font-size: 2.25rem; line-height: 1.111; font-weight: 600; letter-spacing: -0.01em; }
+  .heading-4 { font-size: 1.875rem; line-height: 1.2; font-weight: 600; }
+  .heading-5 { font-size: 1.5rem; line-height: 1.333; font-weight: 600; }
+  .heading-6 { font-size: 1.25rem; line-height: 1.4; font-weight: 600; }
+
+  .title-1 { font-size: 1.25rem; line-height: 1.4; font-weight: 500; }
+  .title-2 { font-size: 1.125rem; line-height: 1.556; font-weight: 500; }
+  .title-3 { font-size: 1rem; line-height: 1.5; font-weight: 500; }
+  .title-4 { font-size: 0.875rem; line-height: 1.429; font-weight: 500; }
+  .title-5 { font-size: 0.75rem; line-height: 1.333; font-weight: 500; }
+
+  .body-1 { font-size: 1rem; line-height: 1.5; font-weight: 600; }
+  .body-2 { font-size: 1rem; line-height: 1.5; font-weight: 500; }
+  .body-3 { font-size: 1rem; line-height: 1.5; font-weight: 400; }
+  .body-4 { font-size: 0.875rem; line-height: 1.429; font-weight: 600; }
+  .body-5 { font-size: 0.875rem; line-height: 1.429; font-weight: 500; }
+  .body-6 { font-size: 0.875rem; line-height: 1.429; font-weight: 400; }
+
+  .button-lg { font-size: 1.125rem; line-height: 1.556; font-weight: 600; }
+  .button-md { font-size: 1rem; line-height: 1.5; font-weight: 600; }
+  .button-sm { font-size: 0.875rem; line-height: 1.429; font-weight: 600; }
+  .button-xs { font-size: 0.75rem; line-height: 1.333; font-weight: 600; }
+
+  .caption-1 { font-size: 0.875rem; line-height: 1.429; font-weight: 500; }
+  .caption-2 { font-size: 0.875rem; line-height: 1.429; font-weight: 400; }
+  .caption-3 { font-size: 0.75rem; line-height: 1.333; font-weight: 600; }
+  .caption-4 { font-size: 0.75rem; line-height: 1.333; font-weight: 500; }
+  .caption-5 { font-size: 0.75rem; line-height: 1.333; font-weight: 400; }
+}
+
+/* Reusable surface primitives */
+@layer components {
+  .surface {
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-line);
+    border-radius: 1rem;
+  }
+
+  .surface-raised {
+    background-color: var(--color-surface-2);
+    border: 1px solid var(--color-line);
+    border-radius: 1rem;
+  }
+
+  .surface-inner {
+    background-color: var(--color-surface-3);
+    border-radius: 0.5rem;
+  }
+
+  /* Main button: 8px vertical, 12px horizontal padding (SKILL.md B2) */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.5rem 0.75rem;
+    border-radius: 0.75rem;
+    font-family: var(--font-sans);
+    transition: transform 0.3s var(--ease-base), background-color 0.3s var(--ease-base), border-color 0.3s var(--ease-base);
+  }
+  .btn:hover { transform: translateY(-2px); }
+  .btn:active { transform: scale(0.98); }
+
+  .btn-primary {
+    background-color: var(--color-brand);
+    color: #06240f;
+    border: 1px solid var(--color-brand);
+  }
+  .btn-primary:hover { background-color: var(--color-brand-strong); border-color: var(--color-brand-strong); }
+
+  .btn-ghost {
+    background-color: transparent;
+    color: var(--color-ink);
+    border: 1px solid var(--color-line);
+  }
+  .btn-ghost:hover { background-color: var(--color-surface-3); }
+
+  .link {
+    color: var(--color-brand);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    text-decoration-color: color-mix(in srgb, var(--color-brand) 40%, transparent);
+    transition: text-decoration-color 0.3s var(--ease-base);
+  }
+  .link:hover { text-decoration-color: var(--color-brand); }
+}
+
+/* Skeleton shimmer for loading states */
+@keyframes skeleton-shimmer {
+  0% { opacity: 0.4; }
+  50% { opacity: 0.7; }
+  100% { opacity: 0.4; }
+}
+.skeleton {
+  animation: skeleton-shimmer 1.6s ease-in-out infinite;
+  background-color: var(--color-surface-3);
+  border-radius: 0.5rem;
+}
+
+/* Entrance for chart cards (transform + opacity only) */
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(0.75rem); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.rise-in {
+  animation: rise-in 0.6s var(--ease-base) both;
+}
