@@ -4,6 +4,11 @@ A Big Data analytics project that analyzes Zomato restaurant data (restaurant in
 cuisines, pricing, locations, and ordering preferences) with **Apache Hive (HQL over HDFS)**
 for trend, comparison, and preference analysis — driving data-backed decisions.
 
+## Live Demo
+
+- **Landing page:** https://zigrus.zigrus.workers.dev/
+- **Analytics Dashboard & HiveQL Console:** https://zigrus.zigrus.workers.dev/app.html
+
 ## What it does
 
 Zigrus loads a Zomato restaurant dataset into an Hive data warehouse and exposes:
